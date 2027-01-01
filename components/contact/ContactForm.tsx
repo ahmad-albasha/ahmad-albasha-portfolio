@@ -1,6 +1,5 @@
 "use client";
 
-import { Check, LoaderCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { buttonClasses } from "@/components/ui/Button";
@@ -22,17 +21,22 @@ function validate(lead: Lead): ContactField[] {
 }
 
 const inputClasses =
-  "min-h-12 w-full rounded-control border border-line bg-surface px-4 py-3 text-[0.95rem] text-fg placeholder:text-muted/80 transition-[border-color,box-shadow] duration-200 hover:border-line-strong focus:border-gold focus:outline-none focus-visible:outline-none focus:ring-3 focus:ring-gold/25 aria-[invalid=true]:border-red-400/70";
+  "min-h-13 w-full border-2 border-text/45 bg-white px-4 py-3 text-base text-text transition-colors duration-200 hover:border-text focus:border-text aria-[invalid=true]:border-red-deep";
 
-function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
+function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string; hint?: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-sm text-fg/90">
+      <label htmlFor={id} className="font-medium">
         {label}
       </label>
+      {hint && (
+        <p id={`${id}-hint`} className="-mt-1 text-note text-soft">
+          {hint}
+        </p>
+      )}
       {children}
       {error && (
-        <p id={`${id}-error`} className="text-xs text-red-300">
+        <p id={`${id}-error`} className="text-note text-red-deep">
           {error}
         </p>
       )}
@@ -49,13 +53,13 @@ export function ContactForm({ onSuccess }: { onSuccess?: (lead: Lead) => void })
   const [errors, setErrors] = useState<ContactField[]>([]);
 
   const id = (field: ContactField) => `${uid}-${field}`;
-  const fieldProps = (field: ContactField) => {
+  const fieldProps = (field: ContactField, hint = false) => {
     const invalid = errors.includes(field);
     return {
       id: id(field),
       name: field,
       "aria-invalid": invalid,
-      "aria-describedby": invalid ? `${id(field)}-error` : undefined,
+      "aria-describedby": [hint && `${id(field)}-hint`, invalid && `${id(field)}-error`].filter(Boolean).join(" ") || undefined,
     };
   };
   const errorFor = (field: ContactField) => (errors.includes(field) ? t(`errors.${field}`) : undefined);
@@ -97,11 +101,8 @@ export function ContactForm({ onSuccess }: { onSuccess?: (lead: Lead) => void })
 
   if (status === "success") {
     return (
-      <div role="status" className="flex items-start gap-4 rounded-card border border-gold/40 bg-gold/[0.05] p-6">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gold text-ink">
-          <Check className="size-4" aria-hidden />
-        </span>
-        <p className="text-fg">{t("success")}</p>
+      <div role="status" className="border-s-4 border-red bg-white px-6 py-5">
+        <p className="text-lead">{t("success")}</p>
       </div>
     );
   }
@@ -140,8 +141,8 @@ export function ContactForm({ onSuccess }: { onSuccess?: (lead: Lead) => void })
           </select>
         </Field>
       </div>
-      <Field id={id("message")} label={t("message")} error={errorFor("message")}>
-        <textarea {...fieldProps("message")} rows={5} required placeholder={t("messagePlaceholder")} className={cn(inputClasses, "resize-y")} />
+      <Field id={id("message")} label={t("message")} error={errorFor("message")} hint={t("messageHint")}>
+        <textarea {...fieldProps("message", true)} rows={6} required className={cn(inputClasses, "resize-y")} />
       </Field>
 
       {/* Honeypot — hidden from people and assistive tech, tempting for bots. */}
@@ -152,14 +153,13 @@ export function ContactForm({ onSuccess }: { onSuccess?: (lead: Lead) => void })
         </label>
       </div>
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted">{t("privacy")}</p>
-        <button type="submit" disabled={status === "sending"} className={buttonClasses({ size: "lg" })}>
-          {status === "sending" && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
+      <div className="flex flex-col items-start gap-3">
+        <button type="submit" disabled={status === "sending"} className={buttonClasses({ className: "min-w-40" })}>
           {status === "sending" ? t("sending") : t("submit")}
         </button>
+        <p className="text-note text-soft">{t("privacy")}</p>
       </div>
-      <p role="alert" className="text-sm text-red-300 empty:hidden">
+      <p role="alert" className="text-red-deep empty:hidden">
         {status === "error" ? t("error") : ""}
       </p>
     </form>

@@ -1,164 +1,166 @@
 @import "tailwindcss";
 
 /* ───────────────────────────── Design tokens ───────────────────────────── */
+/*
+ * Three colours only: paper, ink, and the vermilion of the university hall where Ahmad speaks.
+ * A section picks its ground with .floor-*; everything inside takes its colours from there.
+ */
 @theme {
-  /*
-   * Color — Luxury editorial × AI.
-   * ~70% obsidian/espresso surfaces · ~15% gold + ivory · ~10% emerald (AI) · ~5% dusty blue (tech labels).
-   */
-  --color-ink: #100f0d; /* Obsidian — page background */
-  --color-surface: #1b1915; /* Dark espresso — cards, panels */
-  --color-surface-2: #221f1a; /* Raised espresso — media wells, hover */
-  --color-fg: #e8e1d5; /* Warm ivory — primary text (14.7:1 on ink) */
-  --color-muted: #ada597; /* Warm stone — secondary text (7.9:1 on ink) */
-  --color-gold: #c9a96e; /* Champagne gold — brand accent, primary actions */
-  --color-gold-soft: #e2cc9f;
-  --color-emerald: #527d70; /* Muted emerald — AI accents, fills, borders, dots */
-  --color-emerald-soft: #7fa697; /* Emerald for small text (7.1:1 on ink) */
-  --color-emerald-deep: #13201c; /* Background tint */
-  --color-forest: #14251f; /* Deep forest — ambient light pools */
-  --color-espresso: #1b1915;
-  --color-cool: #7589b5; /* Dusty blue — technical labels (5.5:1 on ink) */
-  --color-line: rgb(232 225 213 / 0.08);
-  --color-line-strong: rgb(232 225 213 / 0.16);
+  --color-film: #eff0ec; /* Paper: default ground */
+  --color-white: #f8faf9;
+  --color-ink: #151716;
+  --color-red: #d13a1a; /* White text on it: 4.8:1 */
+  --color-red-deep: #ac2b0f; /* Red for small text on light floors */
+  --color-mark: #ff8a68; /* The red, light enough to read on ink */
 
-  /* Typography (font variables are injected by next/font in the locale layout) */
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-funnel), system-ui, sans-serif;
+  --font-sans: var(--font-plex), system-ui, sans-serif;
 
-  /* Fluid type scale */
-  --text-hero: clamp(2.75rem, 1.6rem + 5.2vw, 6.25rem);
-  --text-hero--line-height: 1.02;
-  --text-hero--letter-spacing: -0.02em;
-  /* Signature scale: the home hero headline and the closing chapter */
-  --text-mega: clamp(3.1rem, 0.9rem + 7.6vw, 9rem);
-  --text-mega--line-height: 0.92;
-  --text-mega--letter-spacing: -0.035em;
-  /* Chapter titles — larger and lighter than ordinary display */
-  --text-chapter: clamp(2.6rem, 1.4rem + 4.4vw, 5.75rem);
-  --text-chapter--line-height: 0.98;
-  --text-chapter--letter-spacing: -0.028em;
-  --text-display: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
-  --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.015em;
-  --text-title: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
-  --text-title--line-height: 1.2;
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  --text-lead--line-height: 1.65;
-  --text-label: 0.75rem;
-  --text-label--line-height: 1rem;
-  --text-label--letter-spacing: 0.14em;
-  /* Smallest text (tags, counts, hints) */
-  --text-micro: 0.6875rem;
-  --text-micro--line-height: 1rem;
+  --text-room: clamp(2.625rem, 1.4rem + 4.8vw, 6.25rem);
+  --text-room--line-height: 0.95;
+  --text-room--letter-spacing: -0.025em;
+  --text-statement: clamp(1.75rem, 1.3rem + 1.9vw, 3.25rem);
+  --text-statement--line-height: 1.04;
+  --text-statement--letter-spacing: -0.028em;
+  --text-title: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --text-title--line-height: 1.18;
+  --text-title--letter-spacing: -0.015em;
+  --text-passage: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-note: 0.875rem;
+  --text-note--line-height: 1.45;
 
-  /* Spacing */
-  --spacing-section: clamp(5rem, 3.5rem + 7vw, 9.5rem);
-  --spacing-gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --spacing-gutter: clamp(1.125rem, 0.4rem + 2.9vw, 3.25rem);
+  --spacing-room: clamp(4.5rem, 3rem + 6.5vw, 9rem);
 
-  /* Layout */
-  --container-site: 76rem;
-  --container-wide: 92rem;
-  --container-prose: 42rem;
+  --container-site: 100rem;
 
-  /* Radius */
-  --radius-card: 1.25rem; /* cards, panels, media */
-  --radius-control: 0.75rem; /* inputs, chips, small tiles */
-
-  /* Motion */
-  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Effects */
-  /* Resting card: faint top highlight + soft drop. Hover: hairline gold edge + deeper drop, no neon bloom. */
-  --shadow-card: inset 0 1px 0 0 rgb(232 225 213 / 0.04), 0 24px 48px -32px rgb(0 0 0 / 0.75);
-  --shadow-glow: inset 0 1px 0 0 rgb(232 225 213 / 0.06), 0 0 0 1px rgb(201 169 110 / 0.22), 0 32px 64px -32px rgb(0 0 0 / 0.85),
-    0 20px 56px -36px rgb(201 169 110 / 0.28);
-  --shadow-glow-sm: 0 0 20px -6px rgb(201 169 110 / 0.4);
+  --ease-out-soft: cubic-bezier(0.3, 0.9, 0.25, 1);
 }
 
-/*
- * Arabic: a Naskh display face over a sans body mirrors the Latin serif/sans pairing.
- * Small labels use the Arabic sans (the mono face has no Arabic glyphs) and are set larger,
- * since Arabic at 11–12px is hard to read. Never letter-space Arabic (it breaks joining).
- */
+/* Values that change with the floor a component stands on (see .floor-*). */
+@theme inline {
+  --color-floor: var(--floor);
+  --color-text: var(--text);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+}
+
+/* Arabic: a heavy geometric face for display over Plex Arabic. Never letter-spaced, and with taller
+   lines for the marks above and below. */
 :root[dir="rtl"] {
-  --font-display: var(--font-arabic-display), var(--font-cormorant), serif;
-  --font-sans: var(--font-arabic), var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-arabic), var(--font-jetbrains), ui-monospace, sans-serif;
+  --font-display: var(--font-readex), var(--font-funnel), sans-serif;
+  --font-sans: var(--font-plex-arabic), var(--font-plex), system-ui, sans-serif;
 
-  --text-label: 0.8125rem;
-  --text-label--line-height: 1.25rem;
-  --text-micro: 0.8125rem;
-  --text-micro--line-height: 1.25rem;
-
-  --text-mega: clamp(2.4rem, 0.9rem + 5.4vw, 6.25rem);
-  --text-mega--line-height: 1.3;
-  --text-mega--letter-spacing: 0;
-  --text-chapter: clamp(2.1rem, 1.2rem + 3.2vw, 4.25rem);
-  --text-chapter--line-height: 1.3;
-  --text-chapter--letter-spacing: 0;
-  --text-hero: clamp(2.25rem, 1.2rem + 3.9vw, 4.75rem);
-  --text-hero--line-height: 1.25;
-  --text-hero--letter-spacing: 0;
-  --text-display: clamp(1.875rem, 1.4rem + 2.1vw, 3.25rem);
-  --text-display--line-height: 1.35;
-  --text-display--letter-spacing: 0;
+  --text-room: clamp(2.125rem, 1.2rem + 4vw, 5.25rem);
+  --text-room--line-height: 1.2;
+  --text-room--letter-spacing: 0;
+  --text-statement: clamp(1.5rem, 1.15rem + 1.6vw, 2.75rem);
+  --text-statement--line-height: 1.35;
+  --text-statement--letter-spacing: 0;
   --text-title--line-height: 1.45;
-  --text-label--letter-spacing: 0;
-  --text-lead--line-height: 1.85;
+  --text-title--letter-spacing: 0;
+  --text-lead--line-height: 1.75;
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.65;
+}
+
+/* ───────────────────────────── Floors ───────────────────────────── */
+@layer components {
+  .floor-film,
+  .floor-white,
+  .floor-ink,
+  .floor-red {
+    background-color: var(--floor);
+    color: var(--text);
+  }
+  .floor-film {
+    --floor: var(--color-film);
+    --text: var(--color-ink);
+    --soft: #4b504d;
+    --line: rgb(21 23 22 / 0.22);
+    --accent: var(--color-red-deep);
+  }
+  .floor-white {
+    --floor: var(--color-white);
+    --text: var(--color-ink);
+    --soft: #4b504d;
+    --line: rgb(21 23 22 / 0.2);
+    --accent: var(--color-red-deep);
+  }
+  .floor-ink {
+    --floor: var(--color-ink);
+    --text: #f1f2ee;
+    --soft: #b4b8b4;
+    --line: rgb(238 243 241 / 0.24);
+    --accent: var(--color-mark);
+  }
+  .floor-red {
+    --floor: var(--color-red);
+    --text: #fff;
+    --soft: #fff;
+    --line: rgb(255 255 255 / 0.45);
+    --accent: #fff;
+  }
+}
+
+/* Wide screens: the menu and the progress rail stand in the side margins, so the page keeps clear of them. */
+@media (min-width: 80rem) {
+  :root {
+    --spacing-gutter: clamp(11rem, 13vw, 15rem);
+  }
 }
 
 /* ───────────────────────────── Base ───────────────────────────── */
 @layer base {
   html {
-    color-scheme: dark;
-    background: var(--color-ink);
+    color-scheme: light;
+    background: var(--color-film);
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 4.5rem;
   }
 
   body {
     min-height: 100dvh;
     overflow-x: clip;
-    background: var(--color-ink);
-    color: var(--color-muted);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+  }
+  :root[dir="rtl"] body {
+    line-height: 1.8;
   }
 
   h1,
   h2,
-  h3,
-  h4 {
-    color: var(--color-fg);
+  h3 {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 700;
     text-wrap: balance;
   }
 
-  :root[dir="rtl"] :is(h1, h2, h3, h4) {
-    font-weight: 600;
-    letter-spacing: 0;
-  }
-
-  p {
+  p,
+  li,
+  dd {
     text-wrap: pretty;
   }
 
   ::selection {
-    background: rgb(201 169 110 / 0.3);
-    color: var(--color-fg);
+    background: var(--color-red);
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 3px solid currentColor;
     outline-offset: 3px;
-    border-radius: 6px;
+  }
+
+  button,
+  summary {
+    cursor: pointer;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -168,357 +170,258 @@
   }
 }
 
-/* ───────────────────────────── Utilities ───────────────────────────── */
-
-/* Faint film grain over the whole page */
-@utility bg-noise {
-  position: relative;
-  &::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ───────────────────────────── Links ───────────────────────────── */
+/* Text link: an underline that thickens under the pointer, like going over a line with a heavier pen. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-thickness 0.2s;
+  &:hover {
+    text-decoration-thickness: 4px;
   }
 }
 
-/* Thin technical grid, faded at the edges */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(232 225 213 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(232 225 213 / 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+/* ───────────────────────────── Drawing conventions ───────────────────────────── */
+/* Hatching, for a part that is closed off */
+@utility ground-hatch {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 9px);
 }
 
-@utility text-gold-gradient {
-  background: linear-gradient(100deg, #e9d5aa 0%, #c9a96e 45%, #a8884f 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-/* Hairline that fades out at both ends */
-@utility hairline {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(201 169 110 / 0.45), transparent);
-}
-
-/* Espresso card: a barely-there top sheen over the surface, a hairline edge and a soft resting shadow */
-@utility surface-card {
-  background:
-    linear-gradient(180deg, rgb(232 225 213 / 0.028), transparent 45%),
-    var(--color-surface);
-  box-shadow: var(--shadow-card);
-}
-
-/*
- * Section depth. Each is a single, very low-contrast wash so neighbouring sections read as
- * different "rooms" without visible banding. Light sources sit mid-section and fade out well before the
- * edges, so stacked sections never show a seam.
- */
-@utility bg-depth-emerald {
-  background:
-    radial-gradient(ellipse 55% 50% at 90% 40%, rgb(82 125 112 / 0.1), transparent 70%),
-    radial-gradient(ellipse 45% 45% at 5% 60%, rgb(82 125 112 / 0.06), transparent 70%),
-    linear-gradient(180deg, transparent, rgb(27 25 21 / 0.45) 30%, rgb(27 25 21 / 0.45) 70%, transparent);
-}
-
-@utility bg-depth-warm {
-  background: radial-gradient(ellipse 50% 50% at 0% 50%, rgb(201 169 110 / 0.055), transparent 70%);
-}
-
-@utility bg-depth-cool {
-  background: radial-gradient(ellipse 50% 50% at 100% 50%, rgb(117 137 181 / 0.05), transparent 70%);
-}
-
-/* Glass, used sparingly (navbar, small chips) */
-@utility glass {
-  background: rgb(16 15 13 / 0.72);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-}
-
-/* Mirror directional icons (arrows) in RTL */
-@utility flip-rtl {
-  :root[dir="rtl"] & {
-    transform: scaleX(-1);
-  }
-}
-
-/* ───────────────────────────── Digital Architect — signature layer ───────────────────────────── */
-
-/*
- * The page "environment": one fixed layer of light behind everything. Emerald pools from the upper
- * left, a warm champagne bloom high on the right, deep forest settling at the bottom and a vignette
- * that keeps the edges in shadow. Sections then add their own local light on top of it.
- */
-@utility atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 45% at 8% -5%, rgb(82 125 112 / 0.16), transparent 70%),
-    radial-gradient(ellipse 45% 35% at 92% 0%, rgb(201 169 110 / 0.07), transparent 70%),
-    radial-gradient(ellipse 80% 50% at 50% 110%, rgb(20 37 31 / 0.85), transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.55));
-}
-
-/* Architectural column guides: twelve hairlines that fade in and out vertically */
-@utility column-guides {
-  background-image: linear-gradient(to right, rgb(232 225 213 / 0.045) 1px, transparent 1px);
-  background-size: calc(100% / 12) 100%;
-  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 70%, transparent);
-}
-
-/* Editorial italic accent inside a serif headline */
-@utility accent-italic {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--color-gold);
-  :root[dir="rtl"] & {
-    font-style: normal;
-  }
-}
-
-/* Outlined serif numerals for chapter and step indices */
-@utility numeral-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(201 169 110 / 0.55);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 0.8;
-}
-
-/*
- * Oversized chapter numerals for project and section anchors: a champagne outline whose upper half
- * is softly filled with light, fading to pure outline toward the baseline.
- */
-@utility numeral-chapter {
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(201 169 110 / 0.72);
-  background-image: linear-gradient(180deg, rgb(226 204 159 / 0.34), rgb(201 169 110 / 0.08) 50%, transparent 80%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 300;
-  line-height: 0.78;
-  letter-spacing: -0.045em;
-  :root[dir="rtl"] & {
-    font-style: normal;
-    letter-spacing: 0;
-    line-height: 1;
-  }
-}
-
-/* A soft circular light. Size and colour come from the element; this only shapes it. */
-@utility light-pool {
-  position: absolute;
-  border-radius: 9999px;
-  pointer-events: none;
-  filter: blur(90px);
-}
-
-/* Dark product stage used behind screenshots */
-@utility stage {
-  background:
-    radial-gradient(ellipse 80% 70% at 50% 0%, rgb(var(--stage-a, 201 169 110) / 0.18), transparent 65%),
-    radial-gradient(ellipse 60% 60% at 100% 100%, rgb(var(--stage-b, 82 125 112) / 0.16), transparent 70%),
-    linear-gradient(180deg, #1d1b17, #12110f);
-}
-
-/* Link underline that draws in from the reading start */
-@utility link-draw {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  transition: background-size 0.6s var(--ease-luxe);
-  :root[dir="rtl"] & {
-    background-position: 100% 100%;
-  }
-  &:hover,
-  .group:hover & {
-    background-size: 100% 1px;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marquee-rtl {
-  to {
-    transform: translateX(50%);
-  }
-}
-
-@utility animate-marquee {
-  animation: marquee 48s linear infinite;
-  :root[dir="rtl"] & {
-    animation-name: marquee-rtl;
-  }
-}
-
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@utility animate-spin-slow {
-  animation: spin-slow 140s linear infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
-@utility animate-pulse-ring {
-  animation: pulse-ring 4.5s var(--ease-luxe) infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes scroll-cue {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-  45% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  55% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
-
-@utility animate-scroll-cue {
-  animation: scroll-cue 2.8s var(--ease-luxe) infinite;
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: var(--len, 1200);
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@utility animate-draw {
-  stroke-dasharray: var(--len, 1200);
-  animation: draw 2.6s var(--ease-luxe) both;
-  animation-delay: var(--delay, 0ms);
-}
-
-/* A short segment of light travelling along an SVG path. Give the path pathLength="1". */
-@keyframes signal-flow {
-  from {
-    stroke-dashoffset: 0.18;
-  }
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-
-@utility animate-signal {
-  stroke-dasharray: 0.18 1;
-  animation: signal-flow var(--dur, 4.2s) var(--ease-luxe) infinite;
-  animation-delay: var(--delay, 0ms);
-}
-
-/* A slow breathing glow for ambient light sources */
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@utility animate-breathe {
-  animation: breathe 7s ease-in-out infinite;
-  animation-delay: var(--delay, 0ms);
-}
-
-/* ───────────────────────────── Motion (CSS-only, runs before hydration) ───────────────────────────── */
-@keyframes rise {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* ───────────────────────────── Motion ───────────────────────────── */
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 100% 0);
   }
   to {
-    opacity: 1;
-    transform: none;
+    clip-path: inset(0);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
   }
 }
 
-@utility animate-rise {
-  animation: rise 0.9s var(--ease-luxe) both;
-  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
-}
-
-@utility animate-fade-up {
-  animation: fade-up 0.9s var(--ease-luxe) both;
-  animation-delay: var(--delay, 0ms);
-}
-
-@utility animate-page-in {
-  animation: page-in 0.55s var(--ease-luxe) both;
+@media (prefers-reduced-motion: no-preference) {
+  .page-in {
+    animation: page-in 0.35s ease-out;
+  }
+  .appear {
+    animation: appear 0.45s 0.1s var(--ease-out-soft) backwards;
+  }
+  /* Photographs are uncovered from the top as they scroll in. Without support they are simply there. */
+  @supports (animation-timeline: view()) {
+    .uncover {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(21 23 22 / 0.7);
+}
+
+@utility uncover-now {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: uncover 0.7s var(--ease-out-soft) both;
+  }
+}
+
+/* ───────────────────────────── Set pieces of the home page ───────────────────────────── */
+@layer components {
+  /* A section that rises over the one before it with an arched edge */
+  .arch {
+    position: relative;
+    z-index: 1;
+    border-start-start-radius: 50% clamp(3.5rem, 15vw, 15rem);
+    border-start-end-radius: 50% clamp(3.5rem, 15vw, 15rem);
+    padding-top: clamp(2rem, 9vw, 9rem);
+  }
+
+  /*
+   * Opening: a headline over a window onto the hall. Without scroll-driven animation (or with
+   * reduced motion) the photograph simply follows the headline.
+   */
+  .opening {
+    position: relative;
+  }
+  .opening-photo {
+    position: relative;
+    height: 80svh;
+    overflow: hidden;
+  }
+  .opening-tone {
+    position: absolute;
+    inset: auto 0 0;
+    height: 80svh;
+    pointer-events: none;
+  }
+  .rail-fill {
+    display: none;
+  }
+  .years-track {
+    display: flex;
+  }
+  @media (min-width: 64rem) {
+    .years-scroller {
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+    }
+    .years-track {
+      width: max-content;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .opening {
+        height: 330svh;
+        view-timeline: --opening block;
+      }
+      @media (max-width: 40rem) {
+        .opening {
+          --window: 70% 7% 0 7%;
+        }
+      }
+      /* Short screens: the window starts lower, so it never covers the buttons */
+      @media (max-height: 46rem) {
+        .opening {
+          --window: 79% 10% 0 10%;
+          --drop: 37%; /* keeps the speaker’s head inside the lower window */
+        }
+      }
+      @media (max-width: 22rem) {
+        .opening {
+          --window: 107% 10% 0 10%;
+        }
+      }
+      .opening-stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: clip;
+      }
+      .opening-photo {
+        position: absolute;
+        inset: 0;
+        height: auto;
+        animation: opening-window linear both;
+        animation-timeline: --opening;
+        animation-range: contain 0% contain 58%;
+      }
+      .opening-photo > img {
+        animation: opening-image linear both;
+        animation-timeline: --opening;
+        animation-range: contain 0% contain 58%;
+      }
+      .opening-words {
+        animation: opening-words linear both;
+        animation-timeline: --opening;
+        animation-range: contain 4% contain 34%;
+      }
+      .opening-caption {
+        animation: page-in linear both;
+        animation-timeline: --opening;
+        animation-range: contain 48% contain 60%;
+      }
+      .opening-tone {
+        inset: 42% 0 0;
+        height: auto;
+      }
+      .opening + .arch {
+        margin-top: -80svh;
+      }
+
+      @media (min-width: 64rem) {
+        .years {
+          height: 480svh;
+          view-timeline: --years block;
+        }
+        .years-stage {
+          position: sticky;
+          top: 0;
+          height: 100svh;
+          overflow: clip;
+        }
+        .years-scroller {
+          height: 100%;
+          overflow: visible;
+        }
+        .years-track {
+          --dir: -1;
+          height: 100%;
+          animation: years linear both;
+          animation-timeline: --years;
+          animation-range: contain 0% contain 100%;
+        }
+        :root[dir="rtl"] .years-track {
+          --dir: 1;
+        }
+      }
+
+      @media (min-width: 80rem) {
+        /* Photographs fade out before they reach the menu and the progress rail */
+        .years-stage {
+          mask-image: linear-gradient(90deg, transparent 5rem, #000 calc(var(--spacing-gutter) + 1rem) calc(100% - var(--spacing-gutter) - 1rem), transparent calc(100% - 5rem));
+        }
+      }
+
+      .rail-fill {
+        display: block;
+        animation: rail linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+}
+
+@keyframes opening-window {
+  from {
+    clip-path: inset(var(--window, 68% 14% 0 14%));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes opening-image {
+  from {
+    transform: translateY(var(--drop, 24%));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes opening-words {
+  to {
+    opacity: 0;
+    transform: translateY(-18svh);
+  }
+}
+@keyframes years {
+  to {
+    transform: translateX(calc(var(--dir) * (100% - 100vw)));
+  }
+}
+@keyframes rail {
+  from {
+    transform: scaleY(0);
   }
 }

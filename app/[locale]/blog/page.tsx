@@ -1,12 +1,11 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Container } from "@/components/ui/Container";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PageTop } from "@/components/ui/PageTop";
 import { posts } from "@/data/posts";
 import { site } from "@/data/site";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { fullDate } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/blog">): Promise<Metadata> {
@@ -23,25 +22,24 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
 
   return (
     <>
-      <PageHeader eyebrow={t("title")} title={t("title")} intro={t("intro")} />
-      <Container className="pb-section">
-        <ul className="border-t border-line">
+      <PageTop floor="film" title={t("title")} intro={t("intro")} />
+      <div data-tone="light" className="floor-white">
+        <ul className="mx-auto max-w-site px-gutter py-room">
           {sorted.map((post) => (
-            <li key={post.slug} className="border-b border-line">
-              <Link href={`/blog/${post.slug}`} className="group grid gap-2 py-8 md:grid-cols-[10rem_1fr_auto] md:items-center md:gap-8">
-                <time dateTime={post.date} className="font-mono text-xs text-muted">
-                  {new Date(post.date).toLocaleDateString(locale, { year: "numeric", month: "short", day: "numeric" })}
+            <li key={post.slug} className="border-t border-line">
+              <Link href={`/blog/${post.slug}`} className="group grid gap-x-8 gap-y-1 py-7 md:grid-cols-[12rem_1fr] md:items-baseline">
+                <time dateTime={post.date} className="text-soft">
+                  {fullDate(post.date, locale)}
                 </time>
                 <span>
-                  <span className="block font-display text-2xl text-fg transition-colors group-hover:text-gold-soft">{post.title}</span>
-                  <span className="mt-1 block text-sm">{post.description}</span>
+                  <span className="link block font-display text-title font-semibold no-underline group-hover:underline">{post.title}</span>
+                  <span className="mt-1 block text-soft">{post.description}</span>
                 </span>
-                <ArrowRight aria-hidden className="flip-rtl hidden size-5 text-gold transition-transform duration-300 group-hover:translate-x-1 md:block rtl:group-hover:-translate-x-1" />
               </Link>
             </li>
           ))}
         </ul>
-      </Container>
+      </div>
     </>
   );
 }

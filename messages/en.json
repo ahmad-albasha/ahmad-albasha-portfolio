@@ -1,189 +1,218 @@
 {
   "meta": {
-    "siteTitle": "Ahmad Albasha — AI-focused Software Engineer",
-    "siteDescription": "I build AI systems, websites and mobile apps from idea to launch for businesses and product teams worldwide. Book a free discovery call.",
-    "projectsTitle": "Projects",
-    "projectsDescription": "Selected work across AI systems, web development, mobile apps and hardware.",
-    "servicesTitle": "Services",
-    "servicesDescription": "AI systems, web development, mobile apps and custom software — scoped clearly and delivered end to end.",
+    "siteTitle": "Ahmad Albasha, AI-focused Software Engineer",
+    "siteDescription": "Ahmad Albasha learned to draw buildings before he learned to write software. He builds AI systems that show their sources, founded a magazine and an AI club, and speaks in public.",
+    "projectsTitle": "Work",
+    "projectsDescription": "Case studies by Ahmad Albasha: an Arabic RAG assistant, emergency triage software with a machine-learning model, a student magazine, a mobile app and hardware projects.",
+    "servicesTitle": "Work with me",
+    "servicesDescription": "What Ahmad Albasha can build with you: AI systems, websites, mobile apps and custom software, and how the work is organised.",
     "aboutTitle": "About",
-    "aboutDescription": "Ahmad Albasha is an AI-focused software engineer building AI systems, websites and mobile apps for clients around the world.",
-    "bookTitle": "Book a Free Call",
-    "bookDescription": "Book a free 30-minute discovery call to talk through your project.",
+    "aboutDescription": "From architectural drawing to AI engineering: the education, training, initiatives and beliefs behind Ahmad Albasha's work.",
+    "bookTitle": "Contact",
+    "bookDescription": "Write to Ahmad Albasha about a project, an idea, a talk or a student initiative, or pick a time for a call.",
     "blogTitle": "Blog",
     "blogDescription": "Notes on building AI products, web and mobile apps.",
-    "galleryTitle": "Gallery",
-    "galleryDescription": "Honors, talks, trainings and student activities — moments from Ahmad Albasha's journey."
+    "galleryTitle": "Photos",
+    "galleryDescription": "Talks, judging, trainings and student activities: photographs from Ahmad Albasha's years on campus and on stage."
   },
   "nav": {
     "label": "Main",
     "home": "Home",
-    "projects": "Projects",
-    "services": "Services",
+    "projects": "Work",
+    "services": "Work with me",
     "about": "About",
-    "gallery": "Gallery",
+    "gallery": "Photos",
     "blog": "Blog",
-    "book": "Book a Free Call",
-    "bookShort": "Book a Call",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
+    "book": "Contact",
+    "openMenu": "Menu",
+    "closeMenu": "Close",
     "skip": "Skip to content",
     "language": "Language",
     "switchTo": "العربية"
   },
-  "hero": {
-    "eyebrow": "AI-focused Software Engineer",
-    "line1": "I build AI systems,",
-    "line2": "websites & mobile apps",
-    "line3": "from idea to launch.",
-    "subtitle": "For businesses and product teams who want software that works on day one — and keeps working.",
-    "primaryCta": "Book a Free Call",
-    "secondaryCta": "View Projects",
-    "availability": "Taking on new projects",
-    "note": "Free 30-minute call · No obligation"
-  },
-  "trust": {
-    "stackLabel": "Built with",
-    "statsLabel": "Key figures"
-  },
-  "services": {
-    "eyebrow": "Services",
-    "title": "What I can build for you",
-    "intro": "One engineer from strategy to shipping — so nothing gets lost between the designer, the developer and the AI specialist.",
-    "explore": "Explore all services",
-    "deliverables": "What you get",
-    "idealFor": "Ideal for",
-    "timeline": "Typical timeline",
-    "stack": "Tools",
-    "discuss": "Discuss this service"
+  "home": {
+    "title": "I learned to draw buildings before I learned to write software.",
+    "caption": "Speaking to a full hall at LIU",
+    "think": {
+      "title": "A building is mostly decisions nobody sees. So is good software.",
+      "intro": "I studied architecture first. Three habits came with me.",
+      "habits": {
+        "load": {
+          "title": "Find what carries the weight",
+          "body": "In an AI product it is rarely the model. In Faqih it is the book, and a search that can really find things in it. I put most of the work there."
+        },
+        "visible": {
+          "title": "Leave the structure visible",
+          "body": "People should be able to check a system’s reasoning. Every answer shows the volume and page it stands on, and opens to the original text."
+        },
+        "edge": {
+          "title": "Draw where the building ends",
+          "body": "A good plan is clear about its limits. When the book has no answer, the gate stays shut and Faqih says so."
+        }
+      }
+    },
+    "years": {
+      "title": "From the drawing board to the model.",
+      "lead": "Keep scrolling. The years pass by."
+    },
+    "work": {
+      "title": "Selected work.",
+      "role": "My part",
+      "type": "Type",
+      "open": "See the project",
+      "all": "See all work",
+      "previous": "Previous",
+      "next": "Next",
+      "list": "Projects"
+    },
+    "lead": {
+      "title": "Outside the code.",
+      "photoStage": "Ahmad on stage in the LIU auditorium, speaking to a full hall",
+      "judgeTitle": "Judge, RoboGeex AI Challenge 2025",
+      "judge": "Member of the judging panel for a youth competition on AI for well-being, July 2025.",
+      "judgeAlt": "Ahmad holding the RoboGeex AI Challenge 2025 judging panel award",
+      "speechTitle": "Second place, LIU Speech Competition 2024",
+      "speech": "Held by the School of Education in April 2024. A month later I took part in the university’s student debate on lowering the voting age to 18.",
+      "speechAlt": "Ahmad at the lectern in the LIU auditorium",
+      "more": "See the photographs",
+      "hardwareTitle": "Hardware and IoT",
+      "hardware": "My first year of computer science was full of wires. I trained in Arduino, Raspberry Pi and the Internet of Things with the RoboTech Club at LIU. Hardware is honest: if you misunderstood the system, nothing moves.",
+      "hardwareAlt": "Robot kits on the table at the Raspberry Pi training"
+    },
+    "gate": {
+      "label": "Choose a question",
+      "inScope": "What is the ruling on wiping over leather socks?",
+      "outScope": "What is the capital of Japan?",
+      "weighs": "The gate weighs",
+      "check1": "How strong the best passages are",
+      "check2": "How far ahead they are of the rest",
+      "check3": "How many of the question’s terms they cover",
+      "check4": "Whether the topic belongs to the book",
+      "open": "Evidence found. The gate opens.",
+      "shut": "No evidence in the book. The gate stays shut and no model is called.",
+      "answerSide": "Answer",
+      "answerGloss": "“Wiping over leather socks is permitted, as a dispensation, in the four schools for ablution…” Each number opens the passage it came from.",
+      "refusalGloss": "“This question seems to be outside Faqih’s scope… I found nothing in the book related to it.”",
+      "note": "Replayed from two real sessions in the app."
+    },
+    "faqih": {
+      "title": "Faqih knows when to stop",
+      "body": "Faqih answers questions in Arabic from one eight-volume book of Islamic jurisprudence. Between the question and the language model there is a gate. Try both questions.",
+      "read": "Read the case"
+    },
+    "edunation": {
+      "body": "I founded EduNation, a student magazine at the Lebanese International University. I manage it, edit it, and designed and built its bilingual website. Five issues are online.",
+      "coversLabel": "Covers of the five issues",
+      "issue": "Issue {n}",
+      "visit": "Read the magazine",
+      "case": "How the site was built"
+    },
+    "club": {
+      "statement": "I founded the AI Club at my university.",
+      "body": "A club, a magazine and a piece of software need the same things from whoever starts them: people who care, a structure they can follow, and someone who turns up again in the second week."
+    },
+    "intro": "I’m <b>{name}</b>, an AI-focused software engineer. I build systems that show their sources, and say so when they don’t know.",
+    "seeWork": "See the work",
+    "contact": "Contact me"
   },
   "projects": {
-    "eyebrow": "Selected Work",
-    "title": "Projects that shipped",
-    "intro": "From Arabic AI systems to luxury mobile apps — real products for real users.",
-    "viewAll": "View all projects",
-    "chapter": "Chapter",
-    "viewCase": "Read case study",
-    "visit": "Visit site",
-    "filterLabel": "Filter projects by category",
+    "title": "Work.",
+    "intro": "Five projects, each with what it was for, what was hard and what came of it. A few smaller ones follow.",
+    "filterLabel": "Show projects by type",
     "filters": {
-      "all": "All",
+      "all": "Everything",
       "ai": "AI",
       "web": "Web",
       "mobile": "Mobile",
       "hardware": "Hardware"
     },
-    "tiers": {
-      "featured": "Featured",
-      "secondary": "Client work",
-      "more": "More work"
-    },
-    "empty": "No projects in this category yet.",
-    "pageTitle": "Work",
-    "pageIntro": "A selection of AI systems, websites, mobile apps and hardware projects. Featured projects include a full case study.",
-    "meta": {
-      "year": "Year",
-      "role": "Role",
-      "discipline": "Discipline",
-      "stack": "Built with"
-    }
+    "count": "{n, plural, one {# project} other {# projects}}",
+    "smaller": "Smaller projects"
   },
   "projectDetail": {
-    "back": "All projects",
-    "role": "Role",
+    "back": "All work",
+    "role": "My part",
     "year": "Year",
-    "category": "Category",
+    "category": "Type",
     "problem": "The problem",
-    "solution": "The solution",
-    "result": "The result",
-    "highlights": "Highlights",
-    "tech": "Tech stack",
-    "media": "Gallery",
-    "live": "Visit live site",
-    "next": "Next project",
-    "ctaTitle": "Have a similar project in mind?",
-    "ctaBody": "Tell me what you're building. I'll reply within one business day."
+    "idea": "The idea",
+    "challenges": "What was hard",
+    "section": "Inside {title}",
+    "sectionNote": "Read it from the bottom up.",
+    "result": "Where it stands",
+    "tech": "Built with",
+    "screens": "On screen",
+    "fullSize": "Open full size",
+    "live": "Visit the site",
+    "next": "Next project"
   },
-  "process": {
-    "eyebrow": "How I Work",
-    "title": "A simple process, no surprises",
-    "intro": "You always know what's being built, when it ships and what it costs."
-  },
-  "testimonials": {
-    "eyebrow": "Testimonials",
-    "title": "What clients say"
+  "services": {
+    "title": "Work with me.",
+    "intro": "I work directly with the people I build for, from the first conversation to the finished product. These are the four kinds of work I take on.",
+    "deliverables": "What you get",
+    "idealFor": "Good for",
+    "timeline": "Usual length",
+    "processTitle": "How a project moves",
+    "processIntro": "Four steps, in this order.",
+    "example": "Example:"
   },
   "about": {
-    "eyebrow": "About",
-    "title": "Engineer first. Partner always.",
-    "body": "I'm Ahmad, an AI-focused Software Engineer and public speaker passionate about turning complex ideas into impactful technology. My work spans machine learning, LLM-powered applications, RAG, and modern web and mobile products. I work directly with clients — from the initial concept to the final product.",
-    "more": "More about me",
-    "pageTitle": "Hi, I'm Ahmad.",
-    "pageLead": "I'm an AI-focused Software Engineer, technology enthusiast, and public speaker passionate about turning complex ideas into impactful technology.",
-    "story1": "My journey began with hardware, robotics, and engineering projects, where I developed a systems-thinking mindset — understanding not only how technology works, but how it can solve real-world problems and create meaningful value.",
-    "story2": "Today, my work centers on Artificial Intelligence and Software Engineering, spanning machine learning, LLM-powered applications, retrieval-augmented generation (RAG), and the development of modern web and mobile products.",
-    "story3": "Beyond engineering, I have been involved in the broader technology and academic community. I had the privilege of serving as a judge in a major Artificial Intelligence competition, evaluating innovation and emerging AI solutions. As a public speaker, I have delivered numerous speeches and talks at academic institutions and university communities, sharing ideas around technology, innovation, and the future of AI.",
-    "story4": "I believe great technology requires more than technical expertise. It takes vision, critical thinking, and the ability to communicate ideas clearly and turn them into reality.",
-    "story5": "I work directly with clients, combining technical execution with a clear understanding of business objectives — from the initial concept to the final product.",
-    "valuesTitle": "What you can expect",
-    "values": {
-      "clarityTitle": "Clarity",
-      "clarity": "Fixed scope, written milestones and weekly progress you can see.",
-      "qualityTitle": "Craft",
-      "quality": "Fast, accessible, well-tested software — the details are the product.",
-      "ownershipTitle": "Ownership",
-      "ownership": "I treat your product like my own and stay around after launch."
+    "title": "I like to know how things hold together.",
+    "lead": "I studied architectural and building technology, then management, then computer science. It looks like three directions. For me it is one: understanding how things hold together, and helping other people see it.",
+    "portraitAlt": "Portrait of Ahmad Albasha in a light suit on a tree-lined street",
+    "todayTitle": "What I work on now",
+    "today1": "My work is in artificial intelligence and software engineering: machine learning, applications built on language models, retrieval-augmented generation, and the web and mobile products around them.",
+    "today2": "What interests me most is the part that makes AI trustworthy. Where did this answer come from? What does the system do when it does not know? Those are design questions as much as technical ones.",
+    "today3": "I start things and explain things. I founded a magazine and an AI club, I judge, and I speak. Each of them makes me better at the others.",
+    "skillsTitle": "What I work with",
+    "skills": {
+      "ai": "AI and machine learning",
+      "software": "Backend and web",
+      "mobile": "Mobile and desktop",
+      "hardware": "Hardware"
     },
-    "skillsTitle": "Core skills",
-    "education": {
-      "title": "Education",
-      "intro": "From architecture and building technology to computer science — the degrees behind the work."
+    "certificationsTitle": "Courses and certificates",
+    "certificationsIntro": "Everything here links to the certificate, and to the issuer’s own page where there is one.",
+    "certGroups": {
+      "ai": "AI and machine learning",
+      "security": "Networks and security",
+      "making": "Programming and hardware",
+      "thinking": "Thinking, speaking and design"
     },
-    "certifications": {
-      "title": "Licenses & certifications",
-      "intro": "Courses and programmes I've completed, with links to verify each one with the issuer.",
-      "view": "View certificate",
-      "verify": "Verify",
-      "viewCertificate": "View certificate: {title}"
-    }
+    "view": "Certificate",
+    "verify": "Verify",
+    "opensCertificate": "Certificate: {title}",
+    "verifyLabel": "Verify with {issuer}: {title}",
+    "degreesTitle": "Three degrees, one question",
+    "speakingAlt": "Ahmad speaking at an outdoor podium on campus, in front of press microphones",
+    "outsideTitle": "Outside the code"
   },
   "gallery": {
-    "eyebrow": "Gallery",
-    "pageTitle": "Moments along the way",
-    "pageIntro": "Honors, talks, trainings and the student activities I've taken part in and helped organise.",
-    "filterLabel": "Filter photos by category",
+    "title": "Photos.",
+    "intro": "Stages, juries, workshops and lawns full of students.",
+    "filterLabel": "Show photos by type",
     "filters": {
       "all": "All",
-      "honors": "Honors",
-      "talks": "Talks & panels",
+      "honors": "Honours",
+      "talks": "Talks and panels",
       "workshops": "Trainings",
-      "activities": "Activities"
+      "activities": "Student life"
     },
-    "alt": {
-      "honors": "Ahmad Albasha at an honoring ceremony",
-      "talks": "Ahmad Albasha speaking at an event",
-      "workshops": "Ahmad Albasha at a training workshop",
-      "activities": "Ahmad Albasha with students at a campus activity"
-    },
-    "open": "Open photo {n} of {total}",
+    "open": "Open photo {n} of {total}: {alt}",
+    "viewer": "Photo viewer",
     "close": "Close",
     "previous": "Previous photo",
     "next": "Next photo",
-    "counter": "{n} / {total}",
-    "teaserTitle": "Beyond the code",
-    "teaserIntro": "Honors, talks and student activities I've been part of.",
-    "teaserLink": "Open the gallery"
-  },
-  "cta": {
-    "eyebrow": "Let's talk",
-    "title": "Have an idea? Let's turn it into a product.",
-    "body": "Book a free 30-minute call. We'll talk through your goals and I'll tell you honestly how I'd approach it — and whether I'm the right fit.",
-    "primary": "Book a Free Call",
-    "orReach": "Prefer a message?"
+    "counter": "{n} of {total}",
+    "alt": {
+      "honors": "Ahmad Albasha at an honouring ceremony",
+      "talks": "Ahmad Albasha at a talk or panel",
+      "workshops": "Ahmad Albasha at a training workshop",
+      "activities": "Ahmad Albasha with students at a campus activity"
+    }
   },
   "channels": {
     "whatsapp": "WhatsApp",
-    "whatsappHint": "Fastest reply",
     "email": "Email",
     "linkedin": "LinkedIn",
     "instagram": "Instagram",
@@ -191,72 +220,74 @@
     "github": "GitHub"
   },
   "form": {
-    "title": "Tell me about your project",
-    "intro": "Takes one minute. It helps me prepare so our call is actually useful.",
+    "title": "Write to me",
+    "intro": "A few lines are enough to start.",
     "name": "Name",
     "email": "Email",
-    "projectType": "Project type",
-    "budget": "Budget range",
-    "message": "Project details",
-    "messagePlaceholder": "What are you building, and what does success look like?",
-    "select": "Select…",
+    "projectType": "What is it about?",
+    "budget": "Budget",
+    "message": "Tell me more",
+    "messageHint": "What are you trying to build or solve, and who is it for?",
+    "select": "Choose…",
     "projectTypes": {
-      "ai": "AI system",
-      "web": "Website / web app",
-      "mobile": "Mobile app",
+      "ai": "An AI system",
+      "web": "A website or web app",
+      "mobile": "A mobile app",
       "custom": "Custom software",
-      "other": "Not sure yet"
+      "other": "Something else, or not sure yet"
     },
     "budgets": {
       "lt5k": "Under $5k",
-      "5to15k": "$5k – $15k",
-      "15to40k": "$15k – $40k",
-      "gt40k": "$40k+",
-      "unsure": "Not sure yet"
+      "5to15k": "$5k to $15k",
+      "15to40k": "$15k to $40k",
+      "gt40k": "Over $40k",
+      "unsure": "Not sure, or not relevant"
     },
-    "submit": "Send details",
+    "submit": "Send",
     "sending": "Sending…",
-    "success": "Thanks — I've received your details and will reply within one business day.",
-    "error": "Something went wrong. Please try again or reach me on WhatsApp.",
+    "success": "Thank you. Your message has arrived, and I’ll reply within one business day.",
+    "error": "The message was not sent. Please try again, or write to me on WhatsApp.",
     "errors": {
       "name": "Please enter your name.",
-      "email": "Please enter a valid email.",
-      "projectType": "Please choose a project type.",
-      "budget": "Please choose a budget range.",
-      "message": "Please add a few words about your project (at least 10 characters)."
+      "email": "Please enter an email address like name@example.com.",
+      "projectType": "Please choose what this is about.",
+      "budget": "Please choose a budget, or “Not sure”.",
+      "message": "Please write a little more, at least 10 characters."
     },
-    "privacy": "Your details are only used to reply to you."
+    "privacy": "I use your details only to reply to you."
   },
   "book": {
-    "eyebrow": "Book a Call",
-    "title": "Book your free discovery call",
-    "intro": "30 minutes, no obligation. Pick a time that suits you — optionally share a few details first so I can come prepared.",
-    "expect": "What to expect",
-    "expect1": "We discuss your goals, users and constraints",
-    "expect2": "I share how I'd approach it, honestly",
-    "expect3": "You receive a written proposal within 48 hours",
-    "calendarTitle": "Choose a time",
+    "title": "Come in.",
+    "intro": "A project, an idea, a talk, a student initiative: write a few lines and I’ll answer personally.",
+    "directTitle": "Or reach me directly",
+    "calendarTitle": "Pick a time to talk",
+    "calendarIntro": "A free 30-minute call.",
     "calendarLoading": "Loading calendar…",
-    "notConfigured": "The booking calendar isn't connected yet. Message me on WhatsApp or email and I'll send you a time.",
-    "prefilled": "Thanks — your details will be attached to the booking.",
-    "optional": "Optional",
-    "skipToCalendar": "Skip to the calendar"
+    "prefilled": "Your details will be attached to the booking."
   },
   "blog": {
     "title": "Blog",
     "intro": "Notes on building AI products, websites and mobile apps.",
-    "back": "All posts",
-    "read": "Read post"
+    "back": "All posts"
   },
   "footer": {
-    "tagline": "AI systems, websites & mobile apps — from idea to launch.",
-    "rights": "All rights reserved.",
-    "navTitle": "Navigate",
-    "contactTitle": "Contact"
+    "navTitle": "Pages",
+    "contactTitle": "Elsewhere"
   },
   "notFound": {
-    "title": "Page not found",
-    "body": "The page you're looking for doesn't exist or has moved.",
-    "back": "Back to home"
+    "title": "This page is not here.",
+    "body": "It may have moved, or the address may have a typo.",
+    "back": "Back to the home page"
+  },
+  "clip": {
+    "alt": "{title} on screen",
+    "play": "Play the recording",
+    "pause": "Pause the recording"
+  },
+  "closing": {
+    "title": "Let’s talk.",
+    "body": "Bring a problem that needs software, an idea you want to test, a talk you are planning or a student initiative. Tell me what you have and I’ll tell you honestly whether I can help.",
+    "write": "Send me the details",
+    "whatsapp": "Message me on WhatsApp"
   }
 }
