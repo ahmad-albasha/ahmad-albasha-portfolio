@@ -1,12 +1,11 @@
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Container } from "@/components/ui/Container";
 import { posts } from "@/data/posts";
 import { site } from "@/data/site";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { fullDate } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = PageProps<"/[locale]/blog/[slug]">;
@@ -39,23 +38,20 @@ export default async function PostPage({ params }: Props) {
   const [{ default: Content }, t] = await Promise.all([import(`@/content/blog/${slug}.mdx`), getTranslations("blog")]);
 
   return (
-    <article className="pt-36 pb-section md:pt-44">
-      <Container className="max-w-prose">
-        <Link href="/blog" className="group inline-flex items-center gap-2 text-sm transition-colors hover:text-gold">
-          <ArrowLeft aria-hidden className="flip-rtl size-4" />
+    <article className="floor-white">
+      <div className="mx-auto max-w-[44rem] px-gutter py-room">
+        <Link href="/blog" className="link inline-block py-2">
           {t("back")}
         </Link>
-        <header className="mt-10 border-b border-line pb-10">
-          <time dateTime={post.date} className="font-mono text-xs text-gold">
-            {new Date(post.date).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" })}
-          </time>
-          <h1 className="mt-4 text-display">{post.title}</h1>
+        <header className="mt-8 border-b border-line pb-8">
+          <h1 className="text-statement">{post.title}</h1>
           <p className="mt-4 text-lead">{post.description}</p>
+          <time dateTime={post.date} className="mt-4 block text-note text-soft">
+            {fullDate(post.date, locale)}
+          </time>
         </header>
-        <div className="mt-6">
-          <Content />
-        </div>
-      </Container>
+        <Content />
+      </div>
     </article>
   );
 }

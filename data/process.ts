@@ -1,37 +1,25 @@
 import type { Localized } from "@/lib/i18n";
 
-/** The four-step "How I Work" process. */
+/** How a project moves, in order. */
 export const processSteps: { title: Localized; description: Localized; duration: Localized }[] = [
   {
-    title: { en: "Discuss", ar: "النقاش" },
-    description: {
-      en: "A free 30-minute call to understand your goals, users and constraints. You leave with clarity, even if we don't work together.",
-      ar: "مكالمة مجانية مدتها ٣٠ دقيقة لفهم أهدافك ومستخدميك وقيودك. ستخرج بصورة أوضح حتى لو لم نعمل معاً.",
-    },
+    title: { en: "Talk", ar: "نتحدث" },
+    description: { en: "A free 30-minute call about what you need, who will use it and what limits you have.", ar: "مكالمة مجانية من 30 دقيقة عمّا تحتاجه، ومن سيستخدمه، وما حدودك." },
     duration: { en: "Day 1", ar: "اليوم الأول" },
   },
   {
-    title: { en: "Proposal", ar: "العرض" },
-    description: {
-      en: "A clear written scope, fixed milestones, timeline and price. No vague estimates, no surprises.",
-      ar: "نطاق عمل مكتوب بوضوح، ومراحل محددة، وجدول زمني وسعر. لا تقديرات مبهمة ولا مفاجآت.",
-    },
-    duration: { en: "Within 48h", ar: "خلال ٤٨ ساعة" },
+    title: { en: "Draw", ar: "نرسم" },
+    description: { en: "A written plan: scope, milestones, timeline and price. You can say no at this point.", ar: "خطة مكتوبة: النطاق والمراحل والجدول والسعر. وتستطيع أن تقول لا عند هذه النقطة." },
+    duration: { en: "Within 48 hours", ar: "خلال 48 ساعة" },
   },
   {
-    title: { en: "Build", ar: "البناء" },
-    description: {
-      en: "Short iterations with a live preview link. You see progress every week and give feedback as we go.",
-      ar: "دورات عمل قصيرة مع رابط معاينة مباشر. ترى التقدم كل أسبوع وتشارك ملاحظاتك أولاً بأول.",
-    },
-    duration: { en: "Weekly updates", ar: "تحديثات أسبوعية" },
+    title: { en: "Build", ar: "نبني" },
+    description: { en: "Short rounds with a live preview link, so you see it grow and can change your mind early.", ar: "جولات قصيرة مع رابط معاينة مباشر، فترى العمل ينمو وتستطيع تغيير رأيك مبكراً." },
+    duration: { en: "Weekly updates", ar: "تحديث أسبوعي" },
   },
   {
-    title: { en: "Deliver", ar: "التسليم" },
-    description: {
-      en: "Launch, handover and documentation — plus support after go-live so your product keeps running smoothly.",
-      ar: "الإطلاق والتسليم والتوثيق، مع دعم بعد الإطلاق ليستمر منتجك بالعمل بسلاسة.",
-    },
-    duration: { en: "Launch & support", ar: "إطلاق ودعم" },
+    title: { en: "Hand over", ar: "نسلّم" },
+    description: { en: "Release, documentation and handover, with support once people start using it.", ar: "إطلاق وتوثيق وتسليم، مع دعم حين يبدأ الناس باستخدامه." },
+    duration: { en: "Release and after", ar: "الإطلاق وما بعده" },
   },
 ];

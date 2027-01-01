@@ -1,113 +1,81 @@
 import type { Localized } from "@/lib/i18n";
 
-/** Services shown on the home page (title + benefit) and in full on /services. */
-
-export type ServiceIcon = "ai" | "web" | "mobile" | "custom";
-
+/** The kinds of work offered on /services. `id` is the page anchor. */
 export interface Service {
   id: string;
-  icon: ServiceIcon;
   title: Localized;
-  /** One line about what the client gains — shown on the home page card. */
-  benefit: Localized;
   description: Localized;
   deliverables: Localized<string[]>;
   idealFor: Localized;
   timeline: Localized;
   stack: string[];
+  /** Slug of the case study that shows this kind of work. */
+  project: string;
 }
 
 export const services: Service[] = [
   {
     id: "ai-systems",
-    icon: "ai",
-    title: { en: "AI Systems", ar: "أنظمة الذكاء الاصطناعي" },
-    benefit: {
-      en: "Automate the repetitive work and give your team answers grounded in your own data.",
-      ar: "أتمتة الأعمال المتكررة وإجابات دقيقة لفريقك مستندة إلى بياناتك أنت.",
-    },
+    project: "faqih",
+    title: { en: "AI systems", ar: "أنظمة الذكاء الاصطناعي" },
     description: {
-      en: "Custom assistants, RAG knowledge bases, document processing and predictive models — built to be accurate, measurable and safe to put in front of customers.",
-      ar: "مساعدات مخصصة، وقواعد معرفة بتقنية RAG، ومعالجة مستندات، ونماذج تنبؤية — مبنية لتكون دقيقة وقابلة للقياس وآمنة أمام عملائك.",
+      en: "Assistants, search over your own documents, and predictive models. I design them so you can check where an answer came from and see what the system does when it is unsure.",
+      ar: "مساعدات، وبحث في مستنداتك، ونماذج تنبؤية. أصمّمها بحيث تستطيع التحقق من مصدر كل جواب، ورؤية ما يفعله النظام حين لا يكون واثقاً.",
     },
     deliverables: {
-      en: ["AI chat assistants & copilots", "RAG over your documents (Arabic & English)", "Workflow automation with LLMs", "Machine-learning prediction models", "Evaluation & monitoring setup"],
-      ar: ["مساعدات محادثة ذكية", "أنظمة RAG على مستنداتك (عربي وإنجليزي)", "أتمتة سير العمل بالنماذج اللغوية", "نماذج تنبؤ بتعلم الآلة", "إعداد التقييم والمراقبة"],
+      en: ["Assistants that answer from your documents, in Arabic and English", "Automation of repetitive steps with language models", "Prediction models trained on your data", "Tests that show how well it works"],
+      ar: ["مساعدات تجيب من مستنداتك، بالعربية والإنجليزية", "أتمتة الخطوات المتكررة بالنماذج اللغوية", "نماذج تنبؤ مدرّبة على بياناتك", "اختبارات تُظهر جودة النظام"],
     },
-    idealFor: {
-      en: "Teams sitting on documents, tickets or data they can't use efficiently.",
-      ar: "الفرق التي تملك مستندات أو بيانات لا تستفيد منها بكفاءة.",
-    },
-    timeline: { en: "3–8 weeks", ar: "٣–٨ أسابيع" },
-    stack: ["Python", "OpenAI", "LangChain", "FastAPI", "Vector DBs"],
+    idealFor: { en: "Teams with documents or data they cannot use well yet", ar: "الفرق التي تملك مستندات أو بيانات لا تستفيد منها كما يجب" },
+    timeline: { en: "3 to 8 weeks", ar: "من 3 إلى 8 أسابيع" },
+    stack: ["Python", "FastAPI", "OpenAI", "LangChain", "Vector databases"],
   },
   {
     id: "web-development",
-    icon: "web",
-    title: { en: "Web Development", ar: "تطوير المواقع" },
-    benefit: {
-      en: "A fast, credible website that ranks, loads instantly and turns visitors into leads.",
-      ar: "موقع سريع وموثوق يتصدر نتائج البحث ويحوّل الزوار إلى عملاء.",
-    },
+    project: "edunation-magazine",
+    title: { en: "Websites and web apps", ar: "مواقع وتطبيقات ويب" },
     description: {
-      en: "Marketing sites, web apps and dashboards built with Next.js — bilingual and RTL-ready, SEO-optimised and easy for your team to update.",
-      ar: "مواقع تعريفية وتطبيقات ويب ولوحات تحكم بتقنية Next.js — ثنائية اللغة وتدعم الاتجاه من اليمين لليسار، ومحسّنة لمحركات البحث وسهلة التحديث.",
+      en: "Sites, web apps and dashboards in one language or two. Arabic pages are designed right to left from the start.",
+      ar: "مواقع وتطبيقات ويب ولوحات تحكم بلغة أو لغتين. تُصمَّم الصفحات العربية من اليمين إلى اليسار منذ البداية.",
     },
     deliverables: {
-      en: ["Company & landing websites", "Web applications & dashboards", "Arabic / English with real RTL", "SEO, analytics & performance", "CMS or editable content"],
-      ar: ["مواقع الشركات وصفحات الهبوط", "تطبيقات ويب ولوحات تحكم", "عربي وإنجليزي مع دعم كامل للاتجاه", "تحسين البحث والتحليلات والأداء", "نظام إدارة محتوى أو محتوى قابل للتعديل"],
+      en: ["Websites for organisations and products", "Web apps and dashboards", "Arabic and English versions that both read naturally", "Content you can edit yourself"],
+      ar: ["مواقع للمؤسسات والمنتجات", "تطبيقات ويب ولوحات تحكم", "نسختان عربية وإنجليزية تُقرآن بشكل طبيعي", "محتوى تستطيع تعديله بنفسك"],
     },
-    idealFor: {
-      en: "Businesses whose website doesn't yet reflect the quality of their work.",
-      ar: "الأعمال التي لا يعكس موقعها جودة ما تقدمه بعد.",
-    },
-    timeline: { en: "2–6 weeks", ar: "٢–٦ أسابيع" },
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    idealFor: { en: "Work that deserves a better explanation than it has now", ar: "عمل يستحق أن يُشرح أفضل ممّا هو الآن" },
+    timeline: { en: "2 to 6 weeks", ar: "من أسبوعين إلى 6 أسابيع" },
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "WordPress"],
   },
   {
     id: "mobile-apps",
-    icon: "mobile",
-    title: { en: "Mobile Apps", ar: "تطبيقات الجوال" },
-    benefit: {
-      en: "One codebase, a polished app on both iOS and Android, and a faster launch.",
-      ar: "قاعدة كود واحدة وتطبيق متقن على iOS وAndroid وإطلاق أسرع.",
-    },
+    project: "mikai",
+    title: { en: "Mobile apps", ar: "تطبيقات الجوال" },
     description: {
-      en: "Cross-platform apps in Flutter with real backends: authentication, payments-ready flows, notifications and AI features where they add value.",
-      ar: "تطبيقات متعددة المنصات بـ Flutter مع واجهات خلفية حقيقية: تسجيل دخول، ومسارات دفع، وإشعارات، وميزات ذكاء اصطناعي حيث تضيف قيمة.",
+      en: "Flutter apps for iOS and Android from one codebase, with the backend they need: accounts, bookings, notifications.",
+      ar: "تطبيقات Flutter لنظامي iOS وAndroid من قاعدة كود واحدة، مع الواجهة الخلفية التي تحتاجها: حسابات وحجوزات وإشعارات.",
     },
     deliverables: {
-      en: ["iOS & Android apps (Flutter)", "Backend & admin panel", "Bookings, payments & notifications", "App Store & Play Store release", "Post-launch support"],
-      ar: ["تطبيقات iOS وAndroid بـ Flutter", "واجهة خلفية ولوحة إدارة", "حجوزات ومدفوعات وإشعارات", "النشر على المتاجر", "دعم بعد الإطلاق"],
+      en: ["An app for iOS and Android", "Backend and admin panel", "Help with publishing to the stores", "Support after release"],
+      ar: ["تطبيق لنظامي iOS وAndroid", "واجهة خلفية ولوحة إدارة", "المساعدة في النشر على المتاجر", "دعم بعد الإطلاق"],
     },
-    idealFor: {
-      en: "Founders and brands launching a product or digitising a service.",
-      ar: "المؤسسون والعلامات التجارية التي تطلق منتجاً أو تحوّل خدمة إلى رقمية.",
-    },
-    timeline: { en: "6–12 weeks", ar: "٦–١٢ أسبوعاً" },
+    idealFor: { en: "A new product, or a service moving off paper and phone calls", ar: "منتج جديد، أو خدمة تنتقل من الورق والاتصالات" },
+    timeline: { en: "6 to 12 weeks", ar: "من 6 إلى 12 أسبوعاً" },
     stack: ["Flutter", "Dart", "Firebase", "FastAPI"],
   },
   {
     id: "custom-software",
-    icon: "custom",
-    title: { en: "Custom Software", ar: "برمجيات مخصصة" },
-    benefit: {
-      en: "Software shaped around how your business actually works — not the other way around.",
-      ar: "برمجيات مصممة حول طريقة عمل مؤسستك فعلاً، لا العكس.",
-    },
+    project: "emergencyx",
+    title: { en: "Tools and prototypes", ar: "أدوات ونماذج أولية" },
     description: {
-      en: "Internal tools, integrations, desktop apps and hardware prototypes — from a one-off automation to a complete system.",
-      ar: "أدوات داخلية، وتكاملات بين الأنظمة، وتطبيقات مكتبية، ونماذج عتاد أولية — من أتمتة بسيطة إلى نظام متكامل.",
+      en: "Internal tools, desktop software, connections between systems, and hardware prototypes with Arduino or Raspberry Pi.",
+      ar: "أدوات داخلية، وبرامج سطح مكتب، وربط بين الأنظمة، ونماذج عتاد أولية بـ Arduino أو Raspberry Pi.",
     },
     deliverables: {
-      en: ["Internal tools & admin systems", "API integrations", "Desktop applications", "IoT & robotics prototypes", "Technical consulting"],
-      ar: ["أدوات وأنظمة إدارة داخلية", "تكامل الأنظمة عبر API", "تطبيقات مكتبية", "نماذج إنترنت الأشياء والروبوتات", "استشارات تقنية"],
+      en: ["Internal tools and desktop software", "Integrations between systems you already use", "IoT and robotics prototypes"],
+      ar: ["أدوات داخلية وبرامج سطح مكتب", "ربط الأنظمة التي تستخدمها أصلاً", "نماذج أولية لإنترنت الأشياء والروبوتات"],
     },
-    idealFor: {
-      en: "Teams outgrowing spreadsheets or stitching tools together by hand.",
-      ar: "الفرق التي تجاوزت جداول البيانات أو تربط أدواتها يدوياً.",
-    },
-    timeline: { en: "Scoped per project", ar: "تُحدد حسب المشروع" },
-    stack: ["Python", "TypeScript", "PostgreSQL", "Arduino"],
+    idealFor: { en: "Teams held together by spreadsheets and copy-paste", ar: "الفرق التي تعتمد على الجداول والنسخ واللصق" },
+    timeline: { en: "Depends on the project", ar: "حسب المشروع" },
+    stack: ["Python", "C# / .NET", "PostgreSQL", "Arduino"],
   },
 ];

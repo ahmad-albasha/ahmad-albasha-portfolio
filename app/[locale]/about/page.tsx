@@ -1,23 +1,13 @@
-import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { CertificationCard } from "@/components/about/CertificationCard";
-import { EducationTimeline } from "@/components/about/EducationTimeline";
-import { Portrait } from "@/components/about/Portrait";
-import { FinalCta } from "@/components/home/FinalCta";
-import { SvgPathIcon } from "@/components/icons/BrandIcons";
-import { Container } from "@/components/ui/Container";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
-import { EditorialTitle, Eyebrow } from "@/components/ui/Section";
-import { certifications } from "@/data/certifications";
-import { education } from "@/data/education";
-import { gallery } from "@/data/gallery";
+import { Certificates } from "@/components/about/Certificates";
+import { Section } from "@/components/ui/Section";
+import { Stop } from "@/components/ui/Stop";
+import { Closing } from "@/components/ui/Closing";
 import { site } from "@/data/site";
-import { techStack } from "@/data/stack";
-import { Link } from "@/i18n/navigation";
+import { degrees, skills } from "@/data/timeline";
 import type { Locale } from "@/i18n/routing";
-import { stepNumber } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
@@ -30,147 +20,91 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const t = await getTranslations("about");
-  const tg = await getTranslations("gallery");
-  const galleryTeaser = ["06", "46", "70", "63", "49"].map((n) => gallery.find((p) => p.src.endsWith(`activity-${n}.jpg`))!);
-
-  const values = [
-    { title: t("values.clarityTitle"), body: t("values.clarity") },
-    { title: t("values.qualityTitle"), body: t("values.quality") },
-    { title: t("values.ownershipTitle"), body: t("values.ownership") },
-  ];
 
   return (
     <>
-      <section className="relative isolate overflow-hidden pt-36 pb-section md:pt-44">
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="column-guides absolute inset-0 hidden md:block" />
-          <div className="light-pool -top-32 end-0 size-[32rem] bg-gold/[0.06]" />
-        </div>
-        <Container className="grid gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-          <div className="animate-fade-up">
-            <Eyebrow>{t("eyebrow")}</Eyebrow>
-            <h1 className="mt-8 text-mega font-light">
-              <EditorialTitle text={t("pageTitle")} />
-            </h1>
-            <p className="mt-8 text-lead text-fg/90">{t("pageLead")}</p>
-            <div className="mt-10 flex flex-col gap-6 leading-relaxed">
-              {(["story1", "story2", "story3", "story4", "story5"] as const).map((key) => (
-                <p key={key}>{t(key)}</p>
-              ))}
-            </div>
-            <p className="mt-10 font-mono text-label uppercase text-muted">{site.location[locale]}</p>
+      <Section as="header" floor="white">
+        <div className="mx-auto grid max-w-site lg:grid-cols-[1.35fr_1fr]">
+          <div className="flex flex-col justify-between gap-12 px-gutter pt-20 pb-14 md:pt-28 md:pb-20">
+            <h1 className="max-w-[12ch] text-room"><Stop>{t("title")}</Stop></h1>
+            <p className="max-w-[40rem] text-lead">{t("lead")}</p>
           </div>
-          <Portrait alt={site.name[locale]} priority shape="arch" className="animate-fade-up mx-auto w-full max-w-sm [--delay:200ms] lg:sticky lg:top-28 lg:max-w-none lg:self-start" />
-        </Container>
-      </section>
+          <Image src={site.portrait} alt={t("portraitAlt")} width={1067} height={1600} priority sizes="(min-width: 64rem) 42vw, 100vw" className="h-full max-h-[52rem] w-full object-cover object-[50%_30%] max-lg:aspect-[4/5]" />
+        </div>
+      </Section>
 
-      <section aria-labelledby="values-title" className="border-y border-line bg-surface/30 py-section">
-        <Container>
-          <Reveal>
-            <h2 id="values-title" className="text-display">
-              {t("valuesTitle")}
+      <Section floor="film" labelledBy="today-title">
+        <div className="mx-auto grid max-w-site gap-x-16 gap-y-8 px-gutter py-room lg:grid-cols-[1fr_1.9fr]">
+          <h2 id="today-title" className="text-statement">
+            {t("todayTitle")}
+          </h2>
+          <div className="grid gap-x-12 gap-y-6 md:grid-cols-2">
+            <p className="font-display text-passage leading-snug font-medium md:col-span-2 rtl:leading-relaxed">{t("today2")}</p>
+            <p className="md:col-span-2">{t("today1")}</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section floor="ink" labelledBy="outside-title">
+        <div className="mx-auto grid max-w-site items-center gap-x-16 gap-y-10 px-gutter py-room lg:grid-cols-[1fr_1.2fr]">
+          <Image src="/gallery/activity-46.jpg" alt={t("speakingAlt")} width={1066} height={1600} sizes="(min-width: 64rem) 34vw, 100vw" className="aspect-[4/5] w-full object-cover object-[50%_30%]" />
+          <div>
+            <h2 id="outside-title" className="text-title text-accent">
+              {t("outsideTitle")}
             </h2>
-          </Reveal>
-          <Stagger as="ul" className="mt-12 grid gap-6 md:grid-cols-3">
-            {values.map((v, i) => (
-              <StaggerItem as="li" key={v.title} className="rounded-card border border-line surface-card p-8">
-                <span className="font-mono text-label text-gold">{stepNumber(i, locale)}</span>
-                <h3 className="mt-6 text-title">{v.title}</h3>
-                <p className="mt-3 leading-relaxed">{v.body}</p>
-              </StaggerItem>
+            <p className="mt-5 max-w-[24ch] font-display text-statement font-bold rtl:max-w-[20em]">{t("today3")}</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section floor="white" labelledBy="degrees-title">
+        <div className="mx-auto max-w-site px-gutter py-room">
+          <h2 id="degrees-title" className="text-statement">
+            {t("degreesTitle")}
+          </h2>
+          <ol className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
+            {degrees.map((d) => (
+              <li key={d.year} className="border-t-2 border-text pt-5">
+                <p className="text-soft">{d.year}</p>
+                <h3 className="mt-1 text-title">{d.field[locale]}</h3>
+                <p className="mt-2 text-soft">{d.place[locale]}</p>
+              </li>
             ))}
-          </Stagger>
-        </Container>
-      </section>
+          </ol>
+        </div>
+      </Section>
 
-      <section id="education" aria-labelledby="education-title" className="py-section">
-        <Container>
-          <Reveal>
-            <h2 id="education-title" className="text-display">
-              {t("education.title")}
-            </h2>
-            <p className="mt-5 max-w-2xl text-lead">{t("education.intro")}</p>
-          </Reveal>
-          <EducationTimeline items={education} />
-        </Container>
-      </section>
-
-      <section aria-labelledby="skills-title" className="border-t border-line py-section">
-        <Container>
-          <Reveal>
-            <h2 id="skills-title" className="text-display">
-              {t("skillsTitle")}
-            </h2>
-          </Reveal>
-          <Stagger as="ul" className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {techStack.map((tech) => (
-              <StaggerItem
-                as="li"
-                key={tech.name}
-                className="flex items-center gap-3 rounded-control border border-line bg-surface px-4 py-3.5 text-sm text-fg/90"
-              >
-                <SvgPathIcon path={tech.path} className="size-4 shrink-0 text-gold" />
-                {tech.name}
-              </StaggerItem>
+      <Section floor="film" labelledBy="skills-title">
+        <div className="mx-auto max-w-site px-gutter py-room">
+          <h2 id="skills-title" className="text-statement">
+            {t("skillsTitle")}
+          </h2>
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-x-10 lg:grid-cols-4">
+            {(Object.keys(skills) as (keyof typeof skills)[]).map((key) => (
+              <div key={key}>
+                <dt className="font-medium text-accent">{t(`skills.${key}`)}</dt>
+                {skills[key].map((s) => (
+                  <dd key={s} className="mt-1.5 text-lg">
+                    <bdi>{s}</bdi>
+                  </dd>
+                ))}
+              </div>
             ))}
-          </Stagger>
-        </Container>
-      </section>
+          </dl>
+        </div>
+      </Section>
 
-      <section aria-labelledby="gallery-title" className="border-t border-line py-section">
-        <Container>
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <h2 id="gallery-title" className="text-display">
-                {tg("teaserTitle")}
-              </h2>
-              <p className="mt-5 max-w-2xl text-lead">{tg("teaserIntro")}</p>
-            </div>
-            <Link href="/gallery" className="inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
-              {tg("teaserLink")}
-              <ArrowUpRight aria-hidden className="flip-rtl size-4" />
-            </Link>
-          </Reveal>
-          <Stagger as="ul" className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-            {galleryTeaser.map((photo, i) => (
-              <StaggerItem as="li" key={photo.src} className={i === 0 ? "col-span-2 row-span-2" : undefined}>
-                <Link
-                  href="/gallery"
-                  className="group relative block aspect-square h-full overflow-hidden rounded-control border border-line bg-surface-2 transition-all duration-500 ease-luxe hover:border-gold/40 hover:shadow-glow"
-                >
-                  <Image
-                    src={photo.src}
-                    alt={tg(`alt.${photo.category}`)}
-                    fill
-                    sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
-                    className="object-cover transition-transform duration-[900ms] ease-luxe group-hover:scale-[1.05]"
-                  />
-                </Link>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </Container>
-      </section>
+      <Section floor="white" labelledBy="certificates-title" id="certifications">
+        <div className="mx-auto max-w-site px-gutter py-room">
+          <h2 id="certificates-title" className="text-statement">
+            {t("certificationsTitle")}
+          </h2>
+          <p className="mt-4 max-w-[36rem] text-soft">{t("certificationsIntro")}</p>
+          <Certificates />
+        </div>
+      </Section>
 
-      <section id="certifications" aria-labelledby="certifications-title" className="border-t border-line bg-surface/30 py-section">
-        <Container>
-          <Reveal>
-            <h2 id="certifications-title" className="text-display">
-              {t("certifications.title")}
-            </h2>
-            <p className="mt-5 max-w-2xl text-lead">{t("certifications.intro")}</p>
-          </Reveal>
-          <Stagger as="ul" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {certifications.map((c) => (
-              <StaggerItem as="li" key={c.title}>
-                <CertificationCard certification={c} />
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </Container>
-      </section>
-
-      <FinalCta />
+      <Closing />
     </>
   );
 }

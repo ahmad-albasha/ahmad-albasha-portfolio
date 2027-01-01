@@ -1,45 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, IBM_Plex_Sans_Arabic, Inter, JetBrains_Mono, Noto_Naskh_Arabic } from "next/font/google";
+import { Funnel_Display, IBM_Plex_Sans, IBM_Plex_Sans_Arabic, Readex_Pro } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { Header } from "@/components/layout/Header";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/data/site";
 import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/seo";
 
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap", preload: false });
-const arabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-arabic",
-  display: "swap",
-  preload: false,
-});
-// Arabic display face for headings — the Naskh counterpart to Cormorant.
-const arabicDisplay = Noto_Naskh_Arabic({
-  subsets: ["arabic"],
-  weight: ["500", "600", "700"],
-  variable: "--font-arabic-display",
-  display: "swap",
-  preload: false,
-});
+const display = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel", display: "swap" });
+const sans = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-plex", display: "swap" });
+const arabicDisplay = Readex_Pro({ subsets: ["arabic"], variable: "--font-readex", display: "swap", preload: false });
+const arabicSans = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600"], variable: "--font-plex-arabic", display: "swap", preload: false });
 
 export const viewport: Viewport = {
-  themeColor: "#100f0d",
-  colorScheme: "dark",
+  themeColor: "#eff0ec",
+  colorScheme: "light",
 };
 
 export function generateStaticParams() {
@@ -59,7 +38,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     formatDetection: { telephone: false },
     ...pageMetadata({ locale, title: t("siteTitle"), description: t("siteDescription") }),
     // After the spread so child pages get the "Page — Name" template.
-    title: { default: t("siteTitle"), template: `%s — ${site.name[locale]}` },
+    title: { default: t("siteTitle"), template: `%s · ${site.name[locale]}` },
   };
 }
 
@@ -71,26 +50,19 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={cn(display.variable, sans.variable, mono.variable, locale === "ar" && arabic.variable, locale === "ar" && arabicDisplay.variable)}
+      className={cn(display.variable, sans.variable, locale === "ar" && arabicSans.variable, locale === "ar" && arabicDisplay.variable)}
     >
-      <body className="bg-noise">
-        <div aria-hidden className="atmosphere" />
-        <a
-          href="#main"
-          className="sr-only z-[60] rounded-full bg-gold px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
-        >
+      <body className="floor-film">
+        <a href="#main" className="sr-only z-[60] bg-ink px-4 py-3 text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
           {t("skip")}
         </a>
         <NextIntlClientProvider>
-          <MotionProvider>
-            <Navbar />
-            <main id="main" className="relative z-10">
-              {children}
-            </main>
-            <Footer />
-          </MotionProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
         </NextIntlClientProvider>
         <JsonLd locale={locale} />
       </body>

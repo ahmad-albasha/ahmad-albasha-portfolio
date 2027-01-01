@@ -1,17 +1,14 @@
-import { ArrowRight, Check, Clock } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { FinalCta } from "@/components/home/FinalCta";
-import { ProcessSection } from "@/components/home/ProcessSection";
-import { ServiceIcon } from "@/components/services/ServiceIcon";
-import { ButtonLink } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { Reveal } from "@/components/ui/Reveal";
-import { Tag } from "@/components/ui/Tag";
+import { Section } from "@/components/ui/Section";
+import { Closing } from "@/components/ui/Closing";
+import { PageTop } from "@/components/ui/PageTop";
+import { processSteps } from "@/data/process";
+import { getCaseStudy } from "@/data/projects";
 import { services } from "@/data/services";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { stepNumber } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/services">): Promise<Metadata> {
@@ -27,71 +24,73 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} intro={t("intro")} />
+      <PageTop floor="ink" title={t("title")} intro={t("intro")} />
 
-      <Container className="pb-section">
-        <ul className="border-t border-line">
-          {services.map((service, i) => (
-            <li key={service.id} id={service.id} className="scroll-mt-28 border-b border-line py-14 md:py-20">
-              <Reveal className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
-                <div className="group">
-                  <div className="flex items-center gap-4">
-                    <ServiceIcon name={service.icon} />
-                    <span className="font-mono text-label text-muted">{stepNumber(i, locale)}</span>
-                  </div>
-                  <h2 className="mt-8 text-display">{service.title[locale]}</h2>
-                  <p className="mt-4 text-lead text-gold-soft/90">{service.benefit[locale]}</p>
-                  <p className="mt-5 leading-relaxed">{service.description[locale]}</p>
-                  <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+      <div data-tone="light" className="floor-white">
+        <ul className="mx-auto max-w-site px-gutter pt-6 pb-room">
+          {services.map((s) => {
+            const project = getCaseStudy(s.project)!;
+            return (
+              <li key={s.id} id={s.id} className="grid gap-x-16 gap-y-10 border-b border-line py-14 last:border-0 lg:grid-cols-[1fr_1.1fr] lg:py-24">
+                <div>
+                  <h2 className="text-statement">{s.title[locale]}</h2>
+                  <p className="mt-5 max-w-[36rem] text-lead">{s.description[locale]}</p>
+                  <h3 className="mt-8 font-sans text-note font-normal text-soft">{t("deliverables")}</h3>
+                  <ul className="mt-2 flex list-disc flex-col gap-1.5 ps-5 marker:text-red">
+                    {s.deliverables[locale].map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <Link href={`/projects/${project.slug}`} className="group block">
+                    {project.clip ? (
+                      <Image src={`/clips/${project.clip}.webp`} alt="" width={1280} height={800} sizes="(min-width: 64rem) 40vw, 100vw" className="aspect-[16/10] w-full object-cover" />
+                    ) : (
+                      <span className="grid aspect-[16/10] place-items-center bg-ink p-[8%] text-center font-display text-title font-bold text-white">{project.tagline[locale]}</span>
+                    )}
+                    <span className="mt-3 block">
+                      <span className="text-soft">{t("example")} </span>
+                      <bdi className="link font-medium">{project.title}</bdi>
+                    </span>
+                  </Link>
+                  <dl className="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
                     <div>
-                      <dt className="font-mono text-label uppercase text-muted">{t("idealFor")}</dt>
-                      <dd className="mt-2 text-sm text-fg/90">{service.idealFor[locale]}</dd>
+                      <dt className="text-note text-soft">{t("idealFor")}</dt>
+                      <dd className="mt-1">{s.idealFor[locale]}</dd>
                     </div>
                     <div>
-                      <dt className="font-mono text-label uppercase text-muted">{t("timeline")}</dt>
-                      <dd className="mt-2 flex items-center gap-2 text-sm text-fg/90">
-                        <Clock aria-hidden className="size-4 text-gold" />
-                        {service.timeline[locale]}
-                      </dd>
+                      <dt className="text-note text-soft">{t("timeline")}</dt>
+                      <dd className="mt-1">{s.timeline[locale]}</dd>
                     </div>
                   </dl>
                 </div>
-
-                <div className="flex flex-col gap-8 rounded-card border border-line surface-card p-7 md:p-9">
-                  <div>
-                    <h3 className="font-mono text-label uppercase text-gold">{t("deliverables")}</h3>
-                    <ul className="mt-5 flex flex-col gap-3.5">
-                      {service.deliverables[locale].map((d) => (
-                        <li key={d} className="flex gap-3 text-[0.95rem]">
-                          <Check aria-hidden className="mt-1 size-4 shrink-0 text-gold" />
-                          <span className="text-fg/90">{d}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="font-mono text-label uppercase text-gold">{t("stack")}</h3>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {service.stack.map((s) => (
-                        <li key={s}>
-                          <Tag>{s}</Tag>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <ButtonLink href="/book" variant="secondary" className="mt-auto self-start">
-                    {t("discuss")}
-                    <ArrowRight aria-hidden className="flip-rtl size-4" />
-                  </ButtonLink>
-                </div>
-              </Reveal>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
-      </Container>
+      </div>
 
-      <ProcessSection />
-      <FinalCta />
+      <Section floor="film" labelledBy="process-title">
+        <div className="mx-auto max-w-site px-gutter py-room">
+          <h2 id="process-title" className="text-statement">
+            {t("processTitle")}
+          </h2>
+          <p className="mt-3 text-soft">{t("processIntro")}</p>
+          <ol className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, i) => (
+              <li key={step.title.en} className="border-t-4 border-red pt-5">
+                <p className="text-soft">{i + 1}</p>
+                <h3 className="mt-1 text-statement">{step.title[locale]}</h3>
+                <p className="mt-4">{step.description[locale]}</p>
+                <p className="mt-4 text-note text-soft">{step.duration[locale]}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      <Closing />
     </>
   );
 }

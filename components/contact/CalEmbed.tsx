@@ -10,10 +10,10 @@ export default function CalEmbed({ calLink, name, email, notes }: { calLink: str
   useEffect(() => {
     getCalApi({ namespace: NAMESPACE }).then((cal) => {
       cal("ui", {
-        theme: "dark",
+        theme: "light",
         hideEventTypeDetails: false,
         layout: "month_view",
-        cssVarsPerTheme: { dark: { "cal-brand": "#C9A96E" }, light: { "cal-brand": "#C9A96E" } },
+        cssVarsPerTheme: { dark: { "cal-brand": "#D13A1A" }, light: { "cal-brand": "#D13A1A" } },
       });
     });
   }, []);
@@ -25,7 +25,7 @@ export default function CalEmbed({ calLink, name, email, notes }: { calLink: str
       className="h-full w-full overflow-auto"
       config={{
         layout: "month_view",
-        theme: "dark",
+        theme: "light",
         ...(name && { name }),
         ...(email && { email }),
         ...(notes && { notes }),

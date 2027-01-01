@@ -1,130 +1,87 @@
 "use client";
 
-import { AnimatePresence, m } from "framer-motion";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { useState, type ReactNode } from "react";
-import { projectCategories, projects, type Project, type ProjectCategory } from "@/data/projects";
+import { useState } from "react";
+import { FilterBar } from "@/components/ui/FilterBar";
+import { caseStudies, projectCategories, smallProjects, type ProjectCategory } from "@/data/projects";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { localizeDigits } from "@/lib/i18n";
-import { CompactProjectRow, FeaturedProjectCard, SecondaryProjectCard } from "./ProjectCard";
 
 type Filter = "all" | ProjectCategory;
 const filters: Filter[] = ["all", ...projectCategories];
-const ease = [0.22, 1, 0.36, 1] as const;
 
-function Tier({ title, count, children }: { title: string; count: number; children: ReactNode }) {
-  const locale = useLocale();
-  return (
-    <m.section layout="position" className="mt-16 first:mt-0" aria-label={title}>
-      <h2 className="mb-6 flex items-center gap-4 font-mono text-label uppercase text-gold">
-        {title}
-        <span className="h-px flex-1 bg-line" aria-hidden />
-        <span className="text-muted">{localizeDigits(String(count).padStart(2, "0"), locale)}</span>
-      </h2>
-      {children}
-    </m.section>
-  );
-}
-
-function AnimatedItem({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <m.li
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.98 }}
-      transition={{ duration: 0.45, ease }}
-      className={className}
-    >
-      {children}
-    </m.li>
-  );
-}
-
+/** Every project, filterable by type. Wide and narrow entries alternate so screenshots get the room they need. */
 export function ProjectsExplorer() {
   const t = useTranslations("projects");
   const locale = useLocale();
   const [filter, setFilter] = useState<Filter>("all");
-
-  const visible = filter === "all" ? projects : projects.filter((p) => p.categories.includes(filter));
-  const byTier = (tier: Project["tier"]) => visible.filter((p) => p.tier === tier);
-  const featured = byTier("featured");
-  const secondary = byTier("secondary");
-  const more = byTier("more");
+  const matches = (p: { categories: ProjectCategory[] }) => filter === "all" || p.categories.includes(filter);
+  const cases = caseStudies.filter(matches);
+  const small = smallProjects.filter(matches);
 
   return (
     <>
-      <div role="group" aria-label={t("filterLabel")} className="mb-14 flex flex-wrap gap-2">
-        {filters.map((f) => {
-          const count = f === "all" ? projects.length : projects.filter((p) => p.categories.includes(f)).length;
-          const active = filter === f;
-          return (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setFilter(f)}
-              className={cn(
-                "relative inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm transition-colors duration-300",
-                active ? "border-gold/60 text-fg" : "border-line text-muted hover:border-line-strong hover:text-fg",
-              )}
-            >
-              {active && (
-                <m.span layoutId="filter-pill" className="absolute inset-0 -z-10 rounded-full bg-gold/10" transition={{ duration: 0.4, ease }} />
-              )}
-              {t(`filters.${f}`)}
-              <span className="font-mono text-micro text-muted">{localizeDigits(count, locale)}</span>
-            </button>
-          );
-        })}
-      </div>
+      <FilterBar
+        label={t("filterLabel")}
+        options={filters.map((f) => ({ value: f, label: t(`filters.${f}`) }))}
+        value={filter}
+        onChange={setFilter}
+        status={t("count", { n: cases.length + small.length })}
+      />
 
-      <p className="sr-only" aria-live="polite">
-        {visible.length === 0 ? t("empty") : `${t(`filters.${filter}`)}: ${localizeDigits(visible.length, locale)}`}
-      </p>
-
-      {visible.length === 0 && <p className="py-20 text-center">{t("empty")}</p>}
-
-      {featured.length > 0 && (
-        <Tier title={t("tiers.featured")} count={featured.length}>
-          <ul className="grid gap-x-10 gap-y-20 lg:grid-cols-2">
-            <AnimatePresence initial={false}>
-              {featured.map((project, i) => (
-                <AnimatedItem key={project.slug} className={cn(i === 0 && "lg:col-span-2", i > 0 && i % 2 === 0 && "lg:mt-24")}>
-                  <FeaturedProjectCard project={project} priority={i < 2} index={i} large={i === 0} />
-                </AnimatedItem>
-              ))}
-            </AnimatePresence>
-          </ul>
-        </Tier>
+      {cases.length > 0 && (
+        <ul className="mt-14 flex flex-col gap-y-16 md:mt-20 md:gap-y-28">
+          {cases.map((p, i) => (
+            <li key={p.slug}>
+              <Link href={`/projects/${p.slug}`} className={cn("group grid items-end gap-x-12 gap-y-6", p.clip && (i % 2 ? "md:grid-cols-[1fr_1.35fr]" : "md:grid-cols-[1.9fr_1fr]"))}>
+                {p.clip && (
+                  <span className={cn("block overflow-hidden", i % 2 === 1 && "md:order-last")}>
+                    <Image
+                      src={`/clips/${p.clip}.webp`}
+                      alt=""
+                      width={1440}
+                      height={900}
+                      priority={i === 0}
+                      sizes="(min-width: 48rem) 62vw, 100vw"
+                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.025]"
+                    />
+                  </span>
+                )}
+                <span className={cn("block", !p.clip && "border-t-2 border-text pt-6 md:grid md:grid-cols-[1fr_1.35fr] md:items-baseline md:gap-x-12")}>
+                  <span className="link block font-display text-statement font-semibold no-underline group-hover:underline">
+                    <bdi>{p.title}</bdi>
+                  </span>
+                  <span className="mt-3 block">
+                    <span className="block max-w-[34rem] text-lead">{p.tagline[locale]}</span>
+                    <span className="mt-3 block text-note text-soft">
+                      {p.categories.map((c) => t(`filters.${c}`)).join(locale === "ar" ? "، " : ", ")} · {p.year}
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
 
-      {secondary.length > 0 && (
-        <Tier title={t("tiers.secondary")} count={secondary.length}>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence initial={false}>
-              {secondary.map((project) => (
-                <AnimatedItem key={project.slug}>
-                  <SecondaryProjectCard project={project} />
-                </AnimatedItem>
-              ))}
-            </AnimatePresence>
+      {small.length > 0 && (
+        <section className="mt-20 md:mt-28">
+          <h2 className="text-title">{t("smaller")}</h2>
+          <ul className="mt-6 grid gap-x-10 gap-y-8 border-t-2 border-text pt-6 md:grid-cols-3">
+            {small.map((p) => (
+              <li key={p.slug}>
+                <p className="font-display text-title font-semibold">
+                  <bdi>{p.title}</bdi>
+                </p>
+                <p>{p.tagline[locale]}</p>
+                <p className="mt-1 text-note text-soft">
+                  <bdi>{p.tags.join(", ")}</bdi> · {p.year}
+                </p>
+              </li>
+            ))}
           </ul>
-        </Tier>
-      )}
-
-      {more.length > 0 && (
-        <Tier title={t("tiers.more")} count={more.length}>
-          <ul className="border-t border-line">
-            <AnimatePresence initial={false}>
-              {more.map((project) => (
-                <AnimatedItem key={project.slug}>
-                  <CompactProjectRow project={project} />
-                </AnimatedItem>
-              ))}
-            </AnimatePresence>
-          </ul>
-        </Tier>
+        </section>
       )}
     </>
   );

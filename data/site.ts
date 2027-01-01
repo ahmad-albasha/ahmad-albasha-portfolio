@@ -1,8 +1,7 @@
 import type { Localized } from "@/lib/i18n";
 
 /**
- * Global site settings. Edit names, contact channels and stats here.
- * Values marked "placeholder" must be replaced before launch.
+ * Global site settings. Edit names, contact channels and feature flags here.
  */
 
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -11,10 +10,12 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000")).replace(/\/$/, ""),
 
   name: { en: "Ahmad Albasha", ar: "أحمد الباشا" } satisfies Localized,
-  role: { en: "AI-focused Software Engineer", ar: "مهندس برمجيات متخصص في الذكاء الاصطناعي" } satisfies Localized,
-  location: { en: "Based in Lebanon · Working Remotely · Collaborating Globally", ar: "مقيم في لبنان · أعمل عن بُعد · أتعاون عالمياً" } satisfies Localized,
+  role: { en: "AI-focused Software Engineer", ar: "مهندس برمجيات يركّز على الذكاء الاصطناعي" } satisfies Localized,
+  location: { en: "Based in Lebanon", ar: "مقيم في لبنان" } satisfies Localized,
   /** Profile photo shown on the home and about pages and in structured data. */
   portrait: "/images/profile.jpg",
+  /** Square crop of the portrait for the header */
+  avatar: "/images/avatar.webp",
 
   /** Cal.com link in the form "username/event-slug". Set NEXT_PUBLIC_CAL_LINK in your environment. */
   calLink: process.env.NEXT_PUBLIC_CAL_LINK ?? "",
@@ -35,13 +36,6 @@ export const site = {
     facebook: "https://www.facebook.com/ahmad.albasha.353803",
     github: "https://github.com/ahmad-albasha",
   },
-
-  /** Numbers shown in the trust strip under the hero. */
-  stats: [
-    { value: "15+", label: { en: "Projects delivered", ar: "مشروع منجز" } },
-    { value: "4", label: { en: "Platforms: AI, web, mobile, hardware", ar: "مجالات: ذكاء اصطناعي، ويب، جوال، عتاد" } },
-    { value: "2", label: { en: "Languages: English & Arabic", ar: "لغتان: العربية والإنجليزية" } },
-  ] satisfies { value: string; label: Localized }[],
 
   features: {
     /** Flip to true to show the blog in the navigation and sitemap and allow indexing. */

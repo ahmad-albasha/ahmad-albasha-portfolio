@@ -9,41 +9,14 @@ export const dynamic = "force-static";
 export function GET() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: 80,
-          background: "radial-gradient(ellipse 60% 70% at 85% 10%, rgba(201,169,110,0.25), transparent 70%), #100f0d",
-          color: "#e8e1d5",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 72,
-              height: 72,
-              borderRadius: 999,
-              border: "2px solid rgba(201,169,110,0.6)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#c9a96e",
-              fontSize: 30,
-            }}
-          >
-            AA
-          </div>
-          <div style={{ fontSize: 28, color: "#ada597", letterSpacing: 4, textTransform: "uppercase" }}>{site.role.en}</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", position: "relative", overflow: "hidden", background: "#eff0ec", color: "#151716" }}>
+        <div style={{ marginTop: 118, display: "flex", fontSize: 124, lineHeight: 1, letterSpacing: -5 }}>
+          {site.name.en}
+          <span style={{ color: "#d13a1a" }}>.</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 88, lineHeight: 1.05, letterSpacing: -2 }}>{site.name.en}</div>
-          <div style={{ fontSize: 36, color: "#c9a96e" }}>AI systems, websites & mobile apps — from idea to launch.</div>
-        </div>
-        <div style={{ display: "flex", height: 2, background: "linear-gradient(90deg, rgba(201,169,110,0.7), transparent)" }} />
+        <div style={{ marginTop: 30, display: "flex", fontSize: 38 }}>{site.role.en}</div>
+        {/* The red arch that rises over the opening photograph on the home page */}
+        <div style={{ position: "absolute", left: -200, top: 400, width: 1600, height: 1000, borderRadius: "50%", background: "#d13a1a", display: "flex" }} />
       </div>
     ),
     { width: ogImage.width, height: ogImage.height },
